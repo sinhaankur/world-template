@@ -1095,10 +1095,7 @@
       // (Claude wrote it into the HTML) so it passes through unchanged.
       let stored = this.id ? getSlot(this.id) : this._local;
       if (stored && stored.u && !/^data:image\//i.test(stored.u)) stored = null;
-      let srcAttr = this.getAttribute('src') || '';
-      // an unrendered template placeholder ("{{ cs.src }}") is not a real URL —
-      // treat it as empty so an unfilled slot doesn't fire a 404.
-      if (srcAttr.indexOf('{{') !== -1) srcAttr = '';
+      const srcAttr = this.getAttribute('src') || '';
       this._userUrl = (stored && stored.u) || null;
       const url = this._userUrl || srcAttr;
       // Don't clobber an in-flight reframe with a store-triggered re-render.

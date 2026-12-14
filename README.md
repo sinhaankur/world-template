@@ -16,27 +16,49 @@ Five places joined by bridges. A pin for every job. Postcards for the places you
 remember. A **career ride** that plays your route in the order it happened — and
 an optional AI guide that answers from what you type in.
 
-It's a warm, toy-like world you *walk* instead of scroll. Everything is edited in
-an in-world **Tweaks panel** — you never touch the code.
+It's a warm, toy-like world you *walk* instead of scroll. On your first visit a
+short **setup** walks you through it, and everything stays editable in an in-world
+**Tweaks panel** — you never touch the code.
 
 ## Make it yours
 
 1. Click **[Use this template](https://github.com/sinhaankur/world-template/generate)** to get your own copy (or download the ZIP).
 2. Open `index.html` in a browser — keep `support.js`, `image-slot.js` and the `_ds` folder beside it.
-3. Open the **Tweaks** panel and fill it in. The world rebuilds after a short pause when you change a place, a company, or the character.
+3. Walk through the **four-step setup** (about you → your character → your places → your jobs), or skip it and fill in the **Tweaks** panel directly. The world rebuilds after a short pause when you change a place, a company, or the character.
+4. On the last setup step press **Download my copy** to save *My World.dc.html* with your details built in and the setup turned off — ready to host. (This needs the page open from a web address, not a file on disk.)
 
-> Needs an internet connection — the 3D engine loads from the web.
+> Needs an internet connection — the 3D engine, fonts and live weather load from the web.
 
-### What you can set — all in the Tweaks panel, no code
+### What you can set — no code
 
 - **Profile** — name, headline, two about paragraphs, skills (comma separated), email, website, LinkedIn, résumé link, and extra facts for the AI guide. Open **About me** in the world to drop in a photo.
 - **Character** — skin, hair colour, hair style, beard, jacket colour.
-- **Place 1–5** — a ready-made city (Bangalore · Goa · Chennai · Dubai · Toronto) or a **Generic city** with a style (Downtown, Old town, Beach town, Campus) and a landmark (Clock tower, Lighthouse, Dome hall, Monument).
+- **Place 1–5** — a ready-made city, one of **eleven city kits**, or a **Generic city** you describe (see below).
 - **Job 1–6** — place, company, role, dates, description, link. Write projects as `Name: description; Name: description`. Set a job's place to **Not used** to remove it.
 - **Postcard 1–5** — place, title, caption, and the story on the back.
-- **Options** — AI guide, pets, people, world scale.
+- **Options** — AI guide, pets, people, world scale, companion, art **look**.
 
 Jobs play in the career ride in order (Job 1 → Job 6). The world opens at the place of your last job.
+
+## Any city, any position
+
+Each of the five positions can hold:
+
+- the **ready-made city** for that spot — Bangalore, Goa, Chennai, Dubai, Toronto;
+- one of **eleven city kits**, in any position — Mumbai, Delhi, Hyderabad, Singapore, London, Paris, New York, San Francisco, Tokyo, Sydney, Berlin;
+- or **any other city** — choose *Generic city*, type its name, then pick a style, two landmarks from a library of **26 shapes** (lattice tower, pagoda, suspension bridge, minaret, ferris wheel…), building colours and traffic.
+
+In setup, **Match this city for me** picks those options from the city name for you (needs the same AI connection as the guide; otherwise choose by hand).
+
+## What's in the world
+
+- **Pets** — each place can have one of ten animals (dog, cat, rabbit, parrot, cow, horse, turtle, hamster, goat, or a fish pond). Tap to greet it; tap a dog again to throw a ball. One pet is your **companion** and walks (or rides) with you.
+- **Hail a ride** — tap a car, taxi, auto, bus or tram; the character walks over and gets in, then tap a pin or a spot to be dropped nearby. Tap it again to get out.
+- **Boats** — hail a passing boat, ferry or abra from the shore the same way.
+- **Day and night** — the world follows each city's local clock; after dark the lamps, windows and string lights glow. Switch to Day / Sunset / Night in Settings.
+- **Sit** — tap the campfire or a bench and the character walks over and sits; the companion settles beside you.
+- **Weather, seasons & trees by place** — rain trees and gulmohar in Bangalore, banana plants in Goa, banyans in Chennai, acacias in Dubai, spruce and maple (with winter snow) in Toronto.
+- **Looks** — switch the art style under Options: Clay, Monsoon, Print (eleven inks) or Duotone.
 
 ## In this folder
 
@@ -49,10 +71,11 @@ Jobs play in the career ride in order (Job 1 → Job 6). The world opens at the 
 
 ## Good to know
 
-- The ready-made cities keep their positions (Bangalore → Toronto, left to right). Any position can be a generic city instead.
+- The ready-made cities keep their positions (Bangalore → Toronto, left to right). Any position can be a city kit or a generic city instead.
 - Five places, six jobs, five postcards. If a place has more jobs than buildings, the extra pins float beside the street.
 - A generic city keeps the weather of the position it sits in.
-- The **AI guide** needs a host that provides `window.claude.complete`. On plain static hosting (like this demo) it shows a friendly fallback — turn it off under **Options** if you don't have one. Everything else works fully.
+- Setup answers take priority over Tweaks for the same field; **Clear my details** hands them back to Tweaks.
+- The **AI guide** (and *Match this city for me*) needs a host that provides `window.claude.complete`. On plain static hosting (like this demo) it shows a friendly fallback — turn it off under **Options** if you don't have one. Everything else works fully.
 
 ---
 
