@@ -1,0 +1,58 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../tokens.css"><link rel="stylesheet" href="../bundle.css">
+<title>World Portfolio</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
+  .art svg { display: block; }
+  .coral { fill: var(--coral); }
+  .panel { fill: var(--sand-200); }
+  .ink { fill: var(--ink); }
+  .tint { fill: var(--coral-tint); }
+  .isle-on-coral { fill: var(--paper); }
+  .isle { fill: var(--coral); }
+  .bridge { fill: var(--ink); }
+  .bridge-on-ink { fill: var(--paper); }
+  .blk { rx: var(--radius-panel); }
+  .sat { rx: var(--radius-bar); }
+  .words { position: absolute; left: var(--space-24); bottom: var(--space-24); max-width: 440px; }
+  .name { margin: 0; font-size: 80px; line-height: .95; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+  .tag { margin: var(--space-12) 0 0 3px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink-body); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      coral 144x288 bled off the top (the person's colour, largest) · sand-200 176x208 (a panel) · ink 128x160 bleeding off the right edge · coral-tint 80x64 satellite; about 31% of 960x288
+  arrangement three slabs in a row, bottoms on one line space-24 above the edge, space-16 gutters, like islands left to right
+  pattern     islands joined by bridges, from "a person's life laid out as real places on islands joined by bridges": five discs at a 96px pitch (space-24 x 4) on one line, joined by 4px bridges; discs paper on coral, coral elsewhere; bridges ink, paper where they cross the ink block
+  scales      sides in space-8 multiples; gutters space-16; pitch 96 = 4 x space-24; corners radius-panel (24), satellite radius-bar (16); island r 14, bridge 4 tall with radius-hair ends
+-->
+<rect class="coral blk" x="24" y="-24" width="144" height="288" rx="24"/>
+<rect class="panel blk" x="184" y="56" width="176" height="208" rx="24"/>
+<rect class="ink blk" x="376" y="104" width="128" height="160" rx="24"/>
+<rect class="tint sat" x="376" y="24" width="80" height="64" rx="16"/>
+<rect class="bridge" x="48" y="214" width="328" height="4" rx="2"/>
+<rect class="bridge-on-ink" x="376" y="214" width="56" height="4" rx="2"/>
+<circle class="isle-on-coral" cx="48" cy="216" r="14"/>
+<circle class="isle-on-coral" cx="144" cy="216" r="14"/>
+<circle class="isle" cx="240" cy="216" r="14"/>
+<circle class="isle" cx="336" cy="216" r="14"/>
+<circle class="isle" cx="432" cy="216" r="14"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">World<br>Portfolio</h1>
+<p class="tag">A life laid out as islands, with the work as red pins.</p>
+</div>
+</div>
+</body>
+</html>

@@ -77,6 +77,17 @@ In setup, **Match this city for me** picks those options from the city name for 
 - Setup answers take priority over Tweaks for the same field; **Clear my details** hands them back to Tweaks.
 - The **AI guide** (and *Match this city for me*) needs a host that provides `window.claude.complete`. On plain static hosting (like this demo) it shows a friendly fallback — turn it off under **Options** if you don't have one. Everything else works fully.
 
+## Design system
+
+The look of every world — colours, type, spacing, motion, the voice, the 3D-world
+rules, and ~30 documented components — lives in [`design-system/`](design-system/). It's
+the shared foundation behind the template, Ankur's world, and any world made from this one.
+
+- [`design-system/README.md`](design-system/README.md) — the brand book (voice · colour · type · layout · motion · the 3D world).
+- `design-system/showcase.html` — every component on one page, with a Day / Night switch.
+- `design-system/tokens.json` / `tokens.css` — the day/night design tokens. Take every colour, size, radius and shadow from these; never hard-code a hex or px a token already carries.
+- `design-system/starter.html` — the empty world layout, ready for a 3D canvas.
+
 ---
 
 <div align="center">

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Portfolio — components</title>
+<link rel="icon" href="assets/Marks/world-mark.svg">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+  body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font-sans); }
+  .top { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-16); background: var(--ground); }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 var(--space-16) var(--space-26); display: flex; flex-direction: column; gap: var(--space-22); }
+  .sc { display: flex; flex-direction: column; gap: var(--space-10); }
+  .sc__label { display: flex; align-items: baseline; gap: var(--space-10); }
+  .sc__label .w-btn--link { height: auto; margin-left: auto; font-size: 13px; }
+  .sc__name { font-size: 19px; font-weight: 800; }
+  .sc__stage { padding: var(--space-16); border-radius: var(--radius-panel); border: 1.5px dashed var(--sand-500); overflow-x: auto; }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+</style>
+</head>
+<body>
+<div class="top">
+  <img src="assets/Marks/world-mark.svg" width="32" height="32" alt="World Portfolio">
+  <div class="w-seg" role="group" aria-label="Theme">
+    <button class="w-seg__opt is-on" type="button" aria-pressed="true" data-t="day">Day</button>
+    <button class="w-seg__opt" type="button" aria-pressed="false" data-t="night">Night</button>
+  </div>
+</div>
+<main class="wrap">
+<section class="sc" id="cover"><style>
+  
+  .cover-wrap { background: var(--ground); color: var(--ink); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
+  .art svg { display: block; }
+  .coral { fill: var(--coral); }
+  .panel { fill: var(--sand-200); }
+  .ink { fill: var(--ink); }
+  .tint { fill: var(--coral-tint); }
+  .isle-on-coral { fill: var(--paper); }
+  .isle { fill: var(--coral); }
+  .bridge { fill: var(--ink); }
+  .bridge-on-ink { fill: var(--paper); }
+  .blk { rx: var(--radius-panel); }
+  .sat { rx: var(--radius-bar); }
+  .words { position: absolute; left: var(--space-24); bottom: var(--space-24); max-width: 440px; }
+  .name { margin: 0; font-size: 80px; line-height: .95; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+  .tag { margin: var(--space-12) 0 0 3px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink-body); }
+</style><div class="cover-wrap" style="width:960px;max-width:100%;overflow:hidden;border-radius:var(--radius-panel)"><div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      coral 144x288 bled off the top (the person's colour, largest) · sand-200 176x208 (a panel) · ink 128x160 bleeding off the right edge · coral-tint 80x64 satellite; about 31% of 960x288
+  arrangement three slabs in a row, bottoms on one line space-24 above the edge, space-16 gutters, like islands left to right
+  pattern     islands joined by bridges, from "a person's life laid out as real places on islands joined by bridges": five discs at a 96px pitch (space-24 x 4) on one line, joined by 4px bridges; discs paper on coral, coral elsewhere; bridges ink, paper where they cross the ink block
+  scales      sides in space-8 multiples; gutters space-16; pitch 96 = 4 x space-24; corners radius-panel (24), satellite radius-bar (16); island r 14, bridge 4 tall with radius-hair ends
+-->
+<rect class="coral blk" x="24" y="-24" width="144" height="288" rx="24"/>
+<rect class="panel blk" x="184" y="56" width="176" height="208" rx="24"/>
+<rect class="ink blk" x="376" y="104" width="128" height="160" rx="24"/>
+<rect class="tint sat" x="376" y="24" width="80" height="64" rx="16"/>
+<rect class="bridge" x="48" y="214" width="328" height="4" rx="2"/>
+<rect class="bridge-on-ink" x="376" y="214" width="56" height="4" rx="2"/>
+<circle class="isle-on-coral" cx="48" cy="216" r="14"/>
+<circle class="isle-on-coral" cx="144" cy="216" r="14"/>
+<circle class="isle" cx="240" cy="216" r="14"/>
+<circle class="isle" cx="336" cy="216" r="14"/>
+<circle class="isle" cx="432" cy="216" r="14"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">World<br>Portfolio</h1>
+<p class="tag">A life laid out as islands, with the work as red pins.</p>
+</div>
+</div></div></section>
+<nav class="chips" aria-label="Components"><a class="w-chip" href="#Button">Button</a><a class="w-chip" href="#FloatButton">FloatButton</a><a class="w-chip" href="#RidePill">RidePill</a><a class="w-chip" href="#CloseButton">CloseButton</a><a class="w-chip" href="#NavBar">NavBar</a><a class="w-chip" href="#Segmented">Segmented</a><a class="w-chip" href="#Chip">Chip</a><a class="w-chip" href="#Stamp">Stamp</a><a class="w-chip" href="#Panel">Panel</a><a class="w-chip" href="#Card">Card</a><a class="w-chip" href="#Stat">Stat</a><a class="w-chip" href="#Dialog">Dialog</a><a class="w-chip" href="#Timeline">Timeline</a><a class="w-chip" href="#Accordion">Accordion</a><a class="w-chip" href="#GalleryTile">GalleryTile</a><a class="w-chip" href="#AboutHeader">AboutHeader</a><a class="w-chip" href="#Field">Field</a><a class="w-chip" href="#Toggle">Toggle</a><a class="w-chip" href="#Slider">Slider</a><a class="w-chip" href="#Swatch">Swatch</a><a class="w-chip" href="#AskBox">AskBox</a><a class="w-chip" href="#NameTag">NameTag</a><a class="w-chip" href="#MapPin">MapPin</a><a class="w-chip" href="#SpeechBubble">SpeechBubble</a><a class="w-chip" href="#Postcard">Postcard</a><a class="w-chip" href="#PassportCell">PassportCell</a><a class="w-chip" href="#Meter">Meter</a><a class="w-chip" href="#RideCard">RideCard</a><a class="w-chip" href="#LoadingChip">LoadingChip</a></nav>
+<section class="sc" id="Button"><div class="sc__label"><span class="w-overline">Actions</span><span class="sc__name">Button</span><a class="w-btn w-btn--link" href="components/Button/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-stack">
+  <div class="w-row">
+    <button class="w-btn w-btn--primary" type="button">Read my story</button>
+    <button class="w-btn w-btn--dark" type="button">Pause</button>
+    <button class="w-btn w-btn--soft" type="button">Ask about it</button>
+    <a class="w-btn w-btn--soft w-btn--roomy" href="#">Case study ↗</a>
+    <button class="w-btn w-btn--primary w-btn--roomy" type="button">Next stamp · Bengaluru →</button>
+  </div>
+  <div class="w-row">
+    <button class="w-btn w-btn--soft w-btn--bar" type="button">Back</button>
+    <button class="w-btn w-btn--primary w-btn--bar" type="button">Next</button>
+    <button class="w-btn w-btn--primary w-btn--lg" type="button">Let's go</button>
+    <button class="w-btn w-btn--link" type="button">Clear my details and go back to the sample</button>
+    <button class="w-btn w-btn--primary" type="button" disabled>Send</button>
+  </div>
+</div></div></section><section class="sc" id="FloatButton"><div class="sc__label"><span class="w-overline">Actions</span><span class="sc__name">FloatButton</span><a class="w-btn w-btn--link" href="components/FloatButton/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-row">
+  <button class="w-float" type="button" aria-label="How to explore">?</button>
+  <button class="w-float w-float--wide" type="button"><span class="w-float__badge" aria-hidden="true">✉</span><span class="w-float__count">3/16</span></button>
+  <button class="w-float" type="button" aria-label="See the whole world" style="font-size:17px;font-weight:700">⛶</button>
+  <button class="w-float" type="button" aria-label="Back to me" style="font-weight:700">◎</button>
+</div></div></section><section class="sc" id="RidePill"><div class="sc__label"><span class="w-overline">Actions</span><span class="sc__name">RidePill</span><a class="w-btn w-btn--link" href="components/RidePill/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-row">
+  <button class="w-ride-pill" type="button"><svg width="12" height="14" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1l10 6-10 6z"></path></svg><span>Ride my career</span><span class="w-ride-pill__span">2012 to now</span></button>
+</div></div></section><section class="sc" id="CloseButton"><div class="sc__label"><span class="w-overline">Actions</span><span class="sc__name">CloseButton</span><a class="w-btn w-btn--link" href="components/CloseButton/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-row">
+  <button class="w-close w-close--sm" type="button" aria-label="Close">×</button>
+  <button class="w-close" type="button" aria-label="Close">×</button>
+  <button class="w-close w-close--lg" type="button" aria-label="End the ride">×</button>
+</div></div></section><section class="sc" id="NavBar"><div class="sc__label"><span class="w-overline">Navigation</span><span class="sc__name">NavBar</span><a class="w-btn w-btn--link" href="components/NavBar/README.md">Guidelines</a></div><div class="sc__stage"><nav class="w-nav" aria-label="Main" style="max-width:560px">
+  <button class="w-nav__item" type="button">About me</button>
+  <button class="w-nav__item" type="button">Story</button>
+  <button class="w-nav__item" type="button">Work</button>
+  <button class="w-nav__item" type="button">Ask</button>
+  <a class="w-nav__item" href="#">Résumé</a>
+  <button class="w-nav__icon" type="button" aria-label="Switch to night" title="Switch to night">☾</button>
+  <button class="w-nav__icon" type="button" aria-label="Settings">⚙</button>
+</nav></div></section><section class="sc" id="Segmented"><div class="sc__label"><span class="w-overline">Navigation</span><span class="sc__name">Segmented</span><a class="w-btn w-btn--link" href="components/Segmented/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-stack">
+  <div class="w-seg" role="group" aria-label="How to move">
+    <button class="w-seg__opt is-on" type="button" aria-pressed="true">Walk</button>
+    <button class="w-seg__opt" type="button" aria-pressed="false">Ride</button>
+    <button class="w-seg__opt" type="button" aria-pressed="false">Ask</button>
+  </div>
+  <div class="w-seg w-seg--inset" role="group" aria-label="Time of day" style="max-width:300px">
+    <button class="w-seg__opt is-on" type="button" aria-pressed="true">Live</button>
+    <button class="w-seg__opt" type="button" aria-pressed="false">Day</button>
+    <button class="w-seg__opt" type="button" aria-pressed="false">Sunset</button>
+    <button class="w-seg__opt" type="button" aria-pressed="false">Night</button>
+  </div>
+</div></div></section><section class="sc" id="Chip"><div class="sc__label"><span class="w-overline">Labels</span><span class="sc__name">Chip</span><a class="w-btn w-btn--link" href="components/Chip/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-stack">
+  <div class="w-row">
+    <span class="w-chip">Information architecture</span>
+    <button class="w-chip" type="button">Tanishq</button>
+    <button class="w-chip w-chip--ask" type="button">Where did your story start?</button>
+  </div>
+  <div class="w-card" style="max-width:420px"><div class="w-chips">
+    <button class="w-chip w-chip--paper" type="button">easyHotel</button>
+    <button class="w-chip w-chip--paper" type="button">DTEP</button>
+    <span class="w-chip w-chip--gain">+ Research, IA and flows</span>
+  </div></div>
+  <div class="w-row" style="gap:6px">
+    <span class="w-chip w-chip--outline">Healthcare</span>
+    <span class="w-chip w-chip--outline">Retail</span>
+    <span class="w-chip w-chip--outline">Travel</span>
+    <button class="w-chip w-chip--choice is-on" type="button" aria-pressed="true">Short</button>
+    <button class="w-chip w-chip--choice" type="button" aria-pressed="false">Bun</button>
+  </div>
+</div></div></section><section class="sc" id="Stamp"><div class="sc__label"><span class="w-overline">Labels</span><span class="sc__name">Stamp</span><a class="w-btn w-btn--link" href="components/Stamp/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-row" style="gap:28px;padding:8px">
+  <span class="w-stamp">Stamped · Bengaluru · 2016</span>
+  <span class="w-postmark">Dharwad 1993</span>
+  <span class="w-postage">ಧಾರವಾಡ</span>
+</div></div></section><section class="sc" id="Panel"><div class="sc__label"><span class="w-overline">Surfaces</span><span class="sc__name">Panel</span><a class="w-btn w-btn--link" href="components/Panel/README.md">Guidelines</a></div><div class="sc__stage"><div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
+<aside class="w-panel" aria-label="Passport" style="max-width:400px">
+  <div class="w-panel__head"><span class="w-panel__kicker">Passport</span><button class="w-close" type="button" aria-label="Close">×</button></div>
+  <div class="w-stack">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h2 class="w-panel__title">Passport</h2><span style="font-size:14px;font-weight:700;color:var(--coral-deep)">3 of 12 stamped</span></div>
+    <div class="w-meter"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="w-panel__lede">Every red pin is a job. Every postcard is a place that stayed with me. Open one and it gets stamped here.</p>
+  </div>
+  <div class="w-panel__section"><span class="w-section-title">My work <small>· 3/7</small></span>
+    <span class="w-overline">Timeline</span>
+  </div>
+</aside>
+<div class="w-sheet" role="dialog" aria-label="Settings">
+  <div class="w-sheet__head"><span>Settings</span><button class="w-close w-close--sm" type="button" aria-label="Close">×</button></div>
+  <label class="w-slider"><span class="w-slider__label">Volume<span class="w-slider__value">60%</span></span><input type="range" min="0" max="100" value="60"></label>
+  <hr class="w-divider">
+  <button class="w-toggle" type="button" aria-pressed="true"><span class="w-toggle__text"><span class="w-toggle__label">Bird song</span><span class="w-toggle__sub">Gulls and songbirds</span></span><span class="w-switch" aria-hidden="true"></span></button>
+</div>
+</div></div></section><section class="sc" id="Card"><div class="sc__label"><span class="w-overline">Surfaces</span><span class="sc__name">Card</span><a class="w-btn w-btn--link" href="components/Card/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-stack" style="max-width:400px">
+  <div class="w-card">
+    <div class="w-card__head"><span class="w-card__lead"><span class="w-card__num">03</span><span class="w-card__title">Bengaluru</span></span><span class="w-card__meta">2012 – now</span></div>
+    <span class="w-card__text">Home since 2012, and every design job I've had.</span>
+    <div class="w-chips"><button class="w-chip w-chip--paper" type="button">Building for the web</button><button class="w-chip w-chip--paper" type="button">Making things clear</button><button class="w-chip w-chip--paper" type="button">Design with AI</button></div>
+  </div>
+  <div class="w-card">
+    <div class="w-card__lead"><span class="w-card__num">01</span><span class="w-card__title w-card__title--sm">Start from what people want</span></div>
+    <span class="w-card__text w-card__text--body">Interfaces that work come from a deep understanding of people's wants and goals, so I talk to them first.</span>
+    <span class="w-card__label">Where it shows</span>
+    <div class="w-chips"><button class="w-chip w-chip--paper" type="button">DTEP and MIST interviews</button><button class="w-chip w-chip--paper" type="button">easyHotel interviews</button></div>
+  </div>
+</div></div></section><section class="sc" id="Stat"><div class="sc__label"><span class="w-overline">Surfaces</span><span class="sc__name">Stat</span><a class="w-btn w-btn--link" href="components/Stat/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-panel" style="max-width:420px;padding:16px">
+<div class="w-stats">
+  <div class="w-stat"><span class="w-stat__value">12</span><span class="w-stat__label">years in design</span></div>
+  <div class="w-stat"><span class="w-stat__value">7</span><span class="w-stat__label">companies</span></div>
+  <div class="w-stat"><span class="w-stat__value">9</span><span class="w-stat__label">industries</span></div>
+  <div class="w-stat"><span class="w-stat__value">4</span><span class="w-stat__label">platforms</span></div>
+</div>
+</div></div></section><section class="sc" id="Dialog"><div class="sc__label"><span class="w-overline">Surfaces</span><span class="sc__name">Dialog</span><a class="w-btn w-btn--link" href="components/Dialog/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-scrim" style="min-height:388px">
+  <div class="w-dialog" role="dialog" aria-modal="true" aria-label="Getting around">
+    <h2 class="w-dialog__title">Getting around</h2>
+    <dl class="w-dialog__grid">
+      <dt>Walk</dt><dd>Click or tap the ground and I'll walk there. On a keyboard, use W A S D or the arrow keys.</dd>
+      <dt>Look around</dt><dd>Drag to pan. Scroll or pinch to zoom.</dd>
+      <dt>Red pins</dt><dd>My work, one pin per job.</dd>
+      <dt>Passport</dt><dd>Open every pin and postcard to fill it.</dd>
+    </dl>
+    <button class="w-btn w-btn--primary w-btn--lg" type="button" style="align-self:flex-start">Let's go</button>
+  </div>
+</div></div></section><section class="sc" id="Timeline"><div class="sc__label"><span class="w-overline">Story</span><span class="sc__name">Timeline</span><a class="w-btn w-btn--link" href="components/Timeline/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-panel" style="max-width:420px">
+<span class="w-overline">Timeline</span>
+<div class="w-timeline">
+  <div class="w-chapter">
+    <div class="w-chapter__rail"><span class="w-chapter__dot"></span><span class="w-chapter__line"></span></div>
+    <div class="w-chapter__body">
+      <span class="w-chapter__when">2005 – 2009 · Davangere</span>
+      <span class="w-chapter__title">Art school</span>
+      <span class="w-chapter__text">From commerce to art: a Bachelor of Visual Art in Applied Art (Commercial Art) at the University College of Visual Art, Kuvempu University.</span>
+      <span class="w-chip w-chip--gain">+ Visual fundamentals</span>
+      <div class="w-chips"><button class="w-chip" type="button">B.V.A.</button></div>
+    </div>
+  </div>
+  <div class="w-chapter">
+    <div class="w-chapter__rail"><span class="w-chapter__dot"></span><span class="w-chapter__line"></span></div>
+    <div class="w-chapter__body">
+      <span class="w-chapter__when">2016 – 2018 · Bengaluru</span>
+      <span class="w-chapter__title">Making things clear</span>
+      <span class="w-chip w-chip--gain">+ Data visualisation and end-to-end product</span>
+      <div class="w-chips"><button class="w-chip" type="button">Analytics Quotient · Snowtint</button></div>
+    </div>
+  </div>
+</div>
+</div></div></section><section class="sc" id="Accordion"><div class="sc__label"><span class="w-overline">Story</span><span class="sc__name">Accordion</span><a class="w-btn w-btn--link" href="components/Accordion/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-panel" style="max-width:420px;padding:16px">
+<div class="w-list">
+  <div class="w-list__row"><button class="w-list__head" type="button" aria-expanded="true"><span class="w-list__num">01</span><span class="w-list__name">L3Harris</span><span class="w-list__mark" aria-hidden="true">−</span></button><p class="w-list__desc">Redesigned the Operational Status Dashboard in Power BI so critical data is easier to read and navigate.</p></div>
+  <div class="w-list__row"><button class="w-list__head" type="button" aria-expanded="false"><span class="w-list__num">02</span><span class="w-list__name">BMC Software</span><span class="w-list__mark" aria-hidden="true">+</span></button></div>
+  <div class="w-list__row"><button class="w-list__head" type="button" aria-expanded="false"><span class="w-list__num">03</span><span class="w-list__name">Research and reviews</span><span class="w-list__mark" aria-hidden="true">+</span></button></div>
+</div>
+</div></div></section><section class="sc" id="GalleryTile"><div class="sc__label"><span class="w-overline">Story</span><span class="sc__name">GalleryTile</span><a class="w-btn w-btn--link" href="components/GalleryTile/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-panel" style="max-width:420px;padding:16px">
+<span class="w-overline">Selected work</span>
+<div class="w-gallery">
+  <button class="w-tile" type="button"><span class="w-tile__img" role="img" aria-label="Screenshot"></span><span class="w-tile__title">L3Harris</span><span class="w-tile__sub">Operations dashboard · HCL</span></button>
+  <a class="w-tile" href="#"><span class="w-tile__img" role="img" aria-label="Screenshot"></span><span class="w-tile__title">Dart Charge</span><span class="w-tile__sub">Payments app · on Behance</span></a>
+</div>
+</div></div></section><section class="sc" id="AboutHeader"><div class="sc__label"><span class="w-overline">Story</span><span class="sc__name">AboutHeader</span><a class="w-btn w-btn--link" href="components/AboutHeader/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-panel" style="max-width:420px">
+<div class="w-about">
+  <div class="w-avatar"></div>
+  <div class="w-about__text"><span class="w-about__hi">Hi, I’m Raghavendra</span><span class="w-about__role">Product designer · Bengaluru</span></div>
+</div>
+</div></div></section><section class="sc" id="Field"><div class="sc__label"><span class="w-overline">Inputs</span><span class="sc__name">Field</span><a class="w-btn w-btn--link" href="components/Field/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-dialog w-dialog--setup" style="box-shadow:none;max-width:520px">
+  <div class="w-fields">
+    <label class="w-field"><span class="w-field__label">Name</span><input class="w-input" value="Raghavendra Vernekar"></label>
+    <label class="w-field"><span class="w-field__label">City</span><select class="w-input"><option>Bangalore</option><option>Any city (build it)</option></select></label>
+  </div>
+  <label class="w-field"><span class="w-field__label">About you</span><textarea class="w-input">Product designer with 12 years of experience designing for web, Android, iOS and iPad.</textarea></label>
+</div></div></section><section class="sc" id="Toggle"><div class="sc__label"><span class="w-overline">Inputs</span><span class="sc__name">Toggle</span><a class="w-btn w-btn--link" href="components/Toggle/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-sheet" style="box-shadow:none">
+  <button class="w-toggle" type="button" aria-pressed="true"><span class="w-toggle__text"><span class="w-toggle__label">Sound</span><span class="w-toggle__sub">Everything you hear</span></span><span class="w-switch" aria-hidden="true"></span></button>
+  <button class="w-toggle" type="button" aria-pressed="false"><span class="w-toggle__text"><span class="w-toggle__label">Calm mode</span><span class="w-toggle__sub">Pause clouds, birds and traffic</span></span><span class="w-switch" aria-hidden="true"></span></button>
+</div></div></section><section class="sc" id="Slider"><div class="sc__label"><span class="w-overline">Inputs</span><span class="sc__name">Slider</span><a class="w-btn w-btn--link" href="components/Slider/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-sheet" style="box-shadow:none">
+  <label class="w-slider"><span class="w-slider__label">Volume<span class="w-slider__value">60%</span></span><input type="range" min="0" max="100" value="60"></label>
+  <label class="w-slider"><span class="w-slider__label">Waves<span class="w-slider__value">35%</span></span><input type="range" min="0" max="100" value="35"></label>
+</div></div></section><section class="sc" id="Swatch"><div class="sc__label"><span class="w-overline">Inputs</span><span class="sc__name">Swatch</span><a class="w-btn w-btn--link" href="components/Swatch/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-row" style="gap:12px">
+  <button class="w-swatch is-on" type="button" aria-label="Pick this colour" aria-pressed="true" style="background:var(--avatar-skin-1)"></button>
+  <button class="w-swatch" type="button" aria-label="Pick this colour" aria-pressed="false" style="background:var(--avatar-skin-2)"></button>
+  <button class="w-swatch" type="button" aria-label="Pick this colour" aria-pressed="false" style="background:var(--avatar-skin-3)"></button>
+  <button class="w-swatch" type="button" aria-label="Pick this colour" aria-pressed="false" style="background:var(--avatar-skin-4)"></button>
+  <span style="width:12px"></span>
+  <button class="w-swatch" type="button" aria-label="Pick this colour" aria-pressed="false" style="background:var(--avatar-jacket-1)"></button>
+  <button class="w-swatch is-on" type="button" aria-label="Pick this colour" aria-pressed="true" style="background:var(--avatar-jacket-3)"></button>
+</div></div></section><section class="sc" id="AskBox"><div class="sc__label"><span class="w-overline">Inputs</span><span class="sc__name">AskBox</span><a class="w-btn w-btn--link" href="components/AskBox/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-panel" style="max-width:420px">
+  <h2 class="w-panel__title">Ask me</h2>
+  <p class="w-panel__lede" style="font-size:14px;line-height:1.5">An AI answers here, using only my résumé and case notes. It can get things wrong, so check the case studies for anything important.</p>
+  <div class="w-chips"><button class="w-chip w-chip--ask" type="button">How do you approach a design problem?</button><button class="w-chip w-chip--ask" type="button">Where did your story start?</button></div>
+  <div class="w-thread">
+    <div class="w-msg w-msg--me"><span>What dashboards have you designed?</span></div>
+    <div class="w-msg w-msg--thinking"><span>Thinking…</span></div>
+  </div>
+  <div class="w-askbar"><input class="w-input" placeholder="Ask about my work" aria-label="Your question"><button class="w-btn w-btn--primary" type="button" disabled>Send</button></div>
+</div></div></section><section class="sc" id="NameTag"><div class="sc__label"><span class="w-overline">World</span><span class="sc__name">NameTag</span><a class="w-btn w-btn--link" href="components/NameTag/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-nametag">
+  <span class="w-nametag__name">Raghavendra Vernekar</span>
+  <span class="w-nametag__line"><span style="white-space:nowrap">Bengaluru</span><span class="w-nametag__hi">4:12 pm · Dec 2026</span><span class="w-nametag__hi">☂ Light rain</span></span>
+</div></div></section><section class="sc" id="MapPin"><div class="sc__label"><span class="w-overline">World</span><span class="sc__name">MapPin</span><a class="w-btn w-btn--link" href="components/MapPin/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-row" style="gap:36px;align-items:flex-end;padding-top:8px">
+  <div class="w-pin-wrap"><span class="w-pin-label">Building for the web<span>✓</span></span><button class="w-pin-btn" type="button" aria-label="Open Building for the web"><span class="w-pin w-pin--stamped"><span>3</span></span></button></div>
+  <div class="w-pin-wrap"><button class="w-pin-btn" type="button" aria-label="Open Making things clear"><span class="w-pin"><span>4</span></span></button></div>
+  <div class="w-pin-wrap"><span class="w-pin-label">Postcard<span>?</span></span><button class="w-pin-btn" type="button" aria-label="Postcard"><span class="w-card-marker"><i></i><b></b><b></b></span></button></div>
+  <div class="w-pin-wrap"><button class="w-pin-btn" type="button" aria-label="Postcard"><span class="w-card-marker is-stamped"><i></i><b></b><b></b></span></button></div>
+  <span class="w-pin w-pin--lg"><span>3</span></span>
+</div></div></section><section class="sc" id="SpeechBubble"><div class="sc__label"><span class="w-overline">World</span><span class="sc__name">SpeechBubble</span><a class="w-btn w-btn--link" href="components/SpeechBubble/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-row" style="gap:24px">
+  <span class="w-bubble">Ahoy! Wait for me.</span>
+  <span class="w-bubble">Too far. I’ll hail one on this island.</span>
+</div></div></section><section class="sc" id="Postcard"><div class="sc__label"><span class="w-overline">World</span><span class="sc__name">Postcard</span><a class="w-btn w-btn--link" href="components/Postcard/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-row" style="align-items:flex-start;gap:20px;flex-wrap:nowrap">
+  <div class="w-postcard" style="width:400px;flex:none"><div class="w-postcard__photo"><span class="w-greet"><span class="w-greet__from">Greetings from</span><span class="w-greet__city">Dharwad</span></span></div></div>
+  <div class="w-postcard w-postcard--back" style="width:400px;flex:none">
+    <p class="w-postcard__story">St. Joseph's High School, then 12th Commerce at St. Joseph's Composite College.</p>
+    <div class="w-postcard__side">
+      <div class="w-postcard__marks"><span class="w-postmark">Dharwad 1993</span><span class="w-postage">ಧಾರವಾಡ</span></div>
+      <div class="w-postcard__lines"><span class="w-postcard__line">To: you</span><span class="w-postcard__line">ravernekar.github.io</span></div>
+    </div>
+  </div>
+</div></div></section><section class="sc" id="PassportCell"><div class="sc__label"><span class="w-overline">World</span><span class="sc__name">PassportCell</span><a class="w-btn w-btn--link" href="components/PassportCell/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-panel" style="max-width:420px;padding:16px">
+<div class="w-cells">
+  <button class="w-cell is-stamped" type="button"><span class="w-cell__top"><span>01</span><span>Dharwad</span></span><span class="w-cell__title">St. Joseph's</span><span class="w-cell__sub">1993</span></button>
+  <button class="w-cell is-stamped" type="button"><span class="w-cell__top"><span>02</span><span>Davangere</span></span><span class="w-cell__title">Kuvempu University</span><span class="w-cell__sub">2005</span></button>
+  <button class="w-cell" type="button"><span class="w-cell__top"><span>03</span><span>Bengaluru</span></span><span class="w-cell__title">?</span><span class="w-cell__sub"></span></button>
+</div>
+<div class="w-row" style="gap:8px;margin-top:12px">
+  <button class="w-pet is-stamped" type="button"><span class="w-pet__title">Maple</span><span class="w-pet__sub">Dog · Toronto</span></button>
+  <button class="w-pet" type="button"><span class="w-pet__title">?</span><span class="w-pet__sub">Bengaluru</span></button>
+</div>
+</div></div></section><section class="sc" id="Meter"><div class="sc__label"><span class="w-overline">World</span><span class="sc__name">Meter</span><a class="w-btn w-btn--link" href="components/Meter/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-stack" style="max-width:420px">
+  <div class="w-meter" role="img" aria-label="5 of 12"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="w-dots" aria-hidden="true"><span class="is-done"></span><span class="is-done"></span><span class="is-current"></span><span></span><span></span><span></span><span></span></div>
+</div></div></section><section class="sc" id="RideCard"><div class="sc__label"><span class="w-overline">World</span><span class="sc__name">RideCard</span><a class="w-btn w-btn--link" href="components/RideCard/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-ridecard">
+  <div class="w-ridecard__head"><span class="w-ridecard__year">2016</span><span class="w-ridecard__what"><span class="w-ridecard__title">Making things clear</span><span class="w-ridecard__sub">Analytics Quotient, then Snowtint Technologies</span></span></div>
+  <button class="w-close w-close--lg" type="button" aria-label="End the ride">×</button>
+  <p class="w-ridecard__lede">I turned complex business data into infographics and Tableau dashboards for global brands, then took one product end to end.</p>
+  <div class="w-dots" aria-hidden="true"><span class="is-done"></span><span class="is-done"></span><span class="is-current"></span><span></span><span></span><span></span><span></span></div>
+  <div class="w-row"><button class="w-btn w-btn--dark" type="button">Pause</button><button class="w-btn w-btn--soft" type="button">Next stop</button><button class="w-btn w-btn--soft" type="button">Open this stop</button></div>
+</div></div></section><section class="sc" id="LoadingChip"><div class="sc__label"><span class="w-overline">World</span><span class="sc__name">LoadingChip</span><a class="w-btn w-btn--link" href="components/LoadingChip/README.md">Guidelines</a></div><div class="sc__stage"><div class="w-row"><div class="w-loading" role="status">Building the islands<span>42%</span></div></div></div></section>
+</main>
+<script>
+  document.querySelectorAll('[data-t]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.documentElement.setAttribute('data-theme', b.dataset.t);
+      document.querySelectorAll('[data-t]').forEach(function (o) { var on = o === b; o.classList.toggle('is-on', on); o.setAttribute('aria-pressed', on); });
+    });
+  });
+  document.querySelectorAll('.w-toggle').forEach(function (t) { t.addEventListener('click', function () { t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') !== 'true'); }); });
+  document.querySelectorAll('.w-list__head[aria-expanded]').forEach(function (h) { h.addEventListener('click', function () { var on = h.getAttribute('aria-expanded') !== 'true'; h.setAttribute('aria-expanded', on); h.querySelector('.w-list__mark').textContent = on ? '\u2212' : '+'; var d = h.parentNode.querySelector('.w-list__desc'); if (d) d.hidden = !on; }); });
+</script>
+</body>
+</html>
